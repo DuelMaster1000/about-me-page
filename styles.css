@@ -1,89 +1,173 @@
-html, body {
-    background-color: #1A1A2E;
-    }
+:root {
+    --bg-color: #12121c;
+    --text-color: #ffffff;
+    --card-bg: #1e1e2f;
+    --accent-color: #4169E1;
+}
 
+body.light-theme {
+    --bg-color: #f4f4f9;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --accent-color: #3EB489;
+}
 
-.section0 {
-    background-color: #DC143C;
-    font-family:Times, serif;
-    font-size: 20px;
-    margin:2px;
-    min-height: 5vh;
-    text-align: center;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 800px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    background-color: var(--card-bg);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
 }
 
-.section1 {
-    background-color:#3EB489;
-    color: #f0f0f0;
-    font-family: Times, serif;
-    font-size: 15px;
-    margin: 2px;
-    min-height: 30vh;
-    text-align: left;
-    align-items: center;
-
-
+#nav-list {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
 }
 
-.section2 {
-    background-color: #FF8C00;
-    color: black;
-    min-height: 20vh;
-    font-family: Times, serif;
-    font-size: 15px;
-    margin: 2px;
-    text-align: left;
+#nav-list li {
+    margin: 0 15px;
 }
 
-.section3 {
-    background-color: #4169E1;
-    color: black;
-    min-height: 35vh;
-    font-family: Times, serif;
-    font-size: 15px;
-    margin: 2px;
-    text-align: left;
-    padding: 0px;
+#nav-list a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: color 0.2s;
 }
 
-.section4 {
-    background-color: #FFD700;
+#nav-list a:hover {
+    color: var(--accent-color);
+}
+
+#theme-toggle {
+    background-color: var(--accent-color);
     color: white;
-    min-height: 12vh;
-    font-family: Times, serif;
-    font-size: 15px;
-    margin: 2px;
-    text-align: left;
-    align-items: left;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
 }
 
-.section5 {
-    font-family: Times, serif;
-    font-size: 25px;
-    color: white;
+#theme-toggle:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
 }
 
-.section6 {
-    font-family: Times, serif;
-    font-size: 15px;
-    color: white;
+.me, .picture2 {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
-.picture2 {
-    height: 15em;
-    float: left;
-    margin-right: 15px;
-    margin-left: 15px;
-    margin-top: 0px;
-}
-
-em {
-    background-color: black;
-    color: fuchsia
-    }
-.me {
-        width: 20em;
+@media (min-width: 600px) {
+    .me, .picture2 {
         float: left;
-        margin: 1em;
-        }
+        margin: 0 20px 10px 0;
+    }
+}
+
+.me:hover, .picture2:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+/* Clearfix for floating images */
+.section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+h1, h2 {
+    color: var(--accent-color);
+    margin-top: 0;
+}
+
+#image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#modal-img {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    animation: zoom 0.3s;
+}
+
+@keyframes zoom {
+    from {transform: scale(0.9)}
+    to {transform: scale(1)}
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close:hover,
+.close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
